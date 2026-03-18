@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gus Daily Schedule - v20260302-0941</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background: #f0f0f0; 
+            color: black;
+            -webkit-print-color-adjust: exact; 
+            print-color-adjust: exact;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .page-container {
+            width: 8.5in; 
+            height: 11in; 
+            background: white;
+            display: flex;
+            flex-direction: column;
+            padding: 0.25in; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            flex: 0 0 auto;
+            text-align: center;
+            border-bottom: 3px solid black;
+            padding-bottom: 10px;
+            margin-bottom: 0;
+            z-index: 10;
+        }
+
+        h1 { 
+            font-size: 36px; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-weight: 900;
+            margin-bottom: 5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 sup {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            font-size: 14px;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 400;
+            letter-spacing: normal;
+            text-transform: none;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+        
+        .subtitle { 
+            font-size: 16px; 
+            color: #000; 
+            font-weight: 500;
+        }
+
+        .schedule-wrapper {
+            flex: 1 1 auto;
+            display: flex;
+            position: relative;
+            border: 2px solid black;
+            border-top: none;
+            overflow: hidden;
+        }
+
+        .ruler {
+            width: 50px; 
+            border-right: 2px solid black;
+            position: relative;
+            background: #fff;
+        }
+
+        .hour-marker {
+            position: absolute;
+            width: 100%;
+            border-top: 1px solid #555;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px; 
+            font-weight: 700;
+            text-align: right;
+            padding-right: 6px;
+            padding-top: 4px;
+            color: #000;
+        }
+        
+        /* 12.75 Hour Day (6:45am - 7:30pm) = 765 mins */
+        .h-6-45 { top: 0%; }
+        .h-7 { top: 1.96%; }
+        .h-8 { top: 9.80%; }
+        .h-9 { top: 17.65%; }
+        .h-10 { top: 25.49%; }
+        .h-11 { top: 33.33%; }
+        .h-12 { top: 41.18%; }
+        .h-13 { top: 49.02%; }
+        .h-14 { top: 56.86%; }
+        .h-15 { top: 64.71%; }
+        .h-16 { top: 72.55%; }
+        .h-17 { top: 80.39%; }
+        .h-18 { top: 88.24%; }
+        .h-19 { top: 96.08%; }
+        .h-19-30 { top: 100%; }
+
+        .blocks-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .block {
+            width: 100%;
+            border-bottom: 1px solid black;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .awake { background-color: white; }
+        .sleep { background-color: #E0E0E0; }
+
+        .block-title {
+            font-weight: 900;
+            font-size: 24px; 
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .block-meta {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .short-block {
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .feed-badge {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 15px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px; 
+            font-weight: 700;
+            border: 2px solid black;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: white;
+            z-index: 5;
+            text-align: right;
+        }
+
+        /* Proportional Heights (Total 765m) */
+        .min-15  { height: 1.96%; }
+        .min-45  { height: 5.88%; }
+        .min-60  { height: 7.84%; }
+        .min-120 { height: 15.69%; }
+
+        @media print {
+            @page { margin: 0; size: letter; }
+            body { background: white; display: block; padding: 0; }
+            .page-container { width: 100%; height: 100vh; box-shadow: none; padding: 0.25in; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+    <header>
+        <h1>Gus Daily Schedule <sup>v20260302-0941</sup></h1>
+        <div class="subtitle">20 Weeks Old (17 Wks Adjusted) • 9.0 hours awake • 3.75 hours napping</div>
+    </header>
+
+    <div class="schedule-wrapper">
+        <div class="ruler">
+            <div class="hour-marker h-6-45">6:45 AM</div>
+            <div class="hour-marker h-7">7 AM</div>
+            <div class="hour-marker h-8">8 AM</div>
+            <div class="hour-marker h-9">9 AM</div>
+            <div class="hour-marker h-10">10 AM</div>
+            <div class="hour-marker h-11">11 AM</div>
+            <div class="hour-marker h-12">12 PM</div>
+            <div class="hour-marker h-13">1 PM</div>
+            <div class="hour-marker h-14">2 PM</div>
+            <div class="hour-marker h-15">3 PM</div>
+            <div class="hour-marker h-16">4 PM</div>
+            <div class="hour-marker h-17">5 PM</div>
+            <div class="hour-marker h-18">6 PM</div>
+            <div class="hour-marker h-19">7 PM</div>
+            <div class="hour-marker h-19-30">7:30 PM</div>
+        </div>
+
+        <div class="blocks-col">
+            
+            <div class="block awake min-120">
+                <div class="feed-badge">FEED: Start of Day<br><span style="font-size:10px; font-weight:normal;">Target: ~6:45AM</span></div>
+                <div class="block-title">6:45AM - 8:45AM: AWAKE</div>
+                <div class="block-meta">(2hr 00m)</div>
+            </div>
+
+            <div class="block sleep min-45 short-block">
+                <div class="block-title" style="font-size: 20px;">8:45AM - 9:30AM: NAP 1</div>
+                <div class="block-meta" style="margin-top:0;">(45m)</div>
+            </div>
+
+            <div class="block awake min-120">
+                <div class="feed-badge">FEED: 3h 00m since last<br><span style="font-size:10px; font-weight:normal;">Target: ~9:45AM</span></div>
+                <div class="block-title">9:30AM - 11:30AM: AWAKE</div>
+                <div class="block-meta">(2hr 00m)</div>
+            </div>
+
+            <div class="block sleep min-45 short-block">
+                <div class="block-title" style="font-size: 20px;">11:30AM - 12:15PM: NAP 2</div>
+                <div class="block-meta" style="margin-top:0;">(45m)</div>
+            </div>
+
+            <div class="block awake min-120">
+                <div class="feed-badge">FEED: 3h 15m since last<br><span style="font-size:10px; font-weight:normal;">Target: ~1:00PM</span></div>
+                <div class="block-title">12:15PM - 2:15PM: AWAKE</div>
+                <div class="block-meta">(2hr 00m)</div>
+            </div>
+
+            <div class="block sleep min-120">
+                <div class="block-title">2:15PM - 4:15PM: NAP 3</div>
+                <div class="block-meta">(2hr 00m) Long afternoon nap</div>
+            </div>
+
+            <div class="block awake min-120">
+                <div class="feed-badge">FEED: 3h 15m since last<br><span style="font-size:10px; font-weight:normal;">Target: ~4:15PM</span></div>
+                <div class="block-title">4:15PM - 6:15PM: AWAKE</div>
+                <div class="block-meta">(2hr 00m)</div>
+            </div>
+
+            <div class="block sleep min-15 short-block" style="padding: 0 10px;">
+                <div class="block-title" style="font-size: 16px;">6:15PM - 6:30PM: NAP 4</div>
+                <div class="block-meta" style="margin-top:0; font-size: 12px;">(15m) Cap strictly at 6:30PM</div>
+            </div>
+
+            <div class="block awake min-60" style="border-bottom:none;">
+                <div class="feed-badge" style="margin-top: -5px;">FEED: 2h 45m since last<br><span style="font-size:10px; font-weight:normal;">Target: ~7:00PM</span></div>
+                <div class="block-title">6:30PM - 7:30PM: AWAKE</div>
+                <div class="block-meta">(1hr 00m) Bedtime Routine</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
